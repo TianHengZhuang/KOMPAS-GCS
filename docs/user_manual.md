@@ -292,7 +292,7 @@ Every flight is saved to a CSV file automatically while you fly.
 | `speed_x`, `speed_y`, `speed_z` | cm/s |
 | `speed_total` | cm/s |
 | `pitch`, `roll`, `yaw` | degrees |
-| `acceleration_x`, `acceleration_y`, `acceleration_z` | g |
+| `acceleration_x`, `acceleration_y`, `acceleration_z` | thousandths of g (about −1000 on z when level and still) |
 | `barometer` | raw sensor reading |
 | `time_of_flight` | cm |
 | `motor_time` | seconds |
