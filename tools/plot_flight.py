@@ -66,30 +66,29 @@ def main(argv=None):
     start = next((e for e in epochs if e is not None), 0.0)
     times = [None if e is None else e - start for e in epochs]
 
-    axes_list = []
-    fig = None
-    for index, (title, ylabel, cols) in enumerate(SUBPLOTS):
+    # Keep only the subplots that have at least one present column, then
+    # create every panel up front so they share one grid (no overlapping
+    # axes).
+    groups = []
+    for title, ylabel, cols in SUBPLOTS:
         present = [c for c in cols if any((r.get(c) or "").strip() for r in rows)]
-        if not present:
-            continue
-        if fig is None:
-            fig, ax = plt.subplots()
-        else:
-            ax = fig.add_subplot(len(SUBPLOTS), 1, index + 1, sharex=axes_list[0] if axes_list else None)
-        for c in present:
-            xs = [t for t, v in zip(times, column(rows, c)) if t is not None and v is not None]
-            ys = [v for t, v in zip(times, column(rows, c)) if t is not None and v is not None]
-            ax.plot(xs, ys, label=c)
-        ax.set_ylabel(ylabel)
-        ax.legend(loc="best", fontsize="small")
-        if not axes_list:
-            ax.set_title("Flight log: %s" % args.csv)
-        axes_list.append(ax)
-
-    if not axes_list:
+        if present:
+            groups.append((title, ylabel, present))
+    if not groups:
         raise SystemExit("error: %s has no plottable columns" % args.csv)
 
-    axes_list[-1].set_xlabel("Time since takeoff (s)")
+    fig, axes = plt.subplots(len(groups), 1, sharex=True)
+    if len(groups) == 1:
+        axes = [axes]
+    for ax, (title, ylabel, present) in zip(axes, groups):
+        for c in present:
+            pairs = [(t, v) for t, v in zip(times, column(rows, c))
+                     if t is not None and v is not None]
+            ax.plot([p[0] for p in pairs], [p[1] for p in pairs], label=c)
+        ax.set_ylabel(ylabel)
+        ax.legend(loc="best", fontsize="small")
+    axes[0].set_title("Flight log: %s" % args.csv)
+    axes[-1].set_xlabel("Time since takeoff (s)")
     fig.tight_layout()
 
     if args.output:
