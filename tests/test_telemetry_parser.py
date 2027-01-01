@@ -34,7 +34,7 @@ class TestRangeValidation(unittest.TestCase):
             "bat:250", "bat:-5", "bat:99999999999999999999999",
             "pitch:999", "pitch:-181", "roll:999", "roll:181",
             "yaw:361", "yaw:-181",
-            "temp:-41", "temp:151", "templ:-41", "temph:905",
+            "temp:-41", "temp:151", "templ:-41", "templ:151", "temph:151", "temph:905",
             "h:-1001", "h:10001",
             "tof:-1", "tof:10001",
             "vgx:1001", "vgx:-1001", "vgy:1001", "vgz:1001",
