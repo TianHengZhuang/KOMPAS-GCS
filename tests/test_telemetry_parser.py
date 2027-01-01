@@ -32,7 +32,7 @@ class TestRangeValidation(unittest.TestCase):
         # One row per example in the issue, plus a few more boundaries.
         cases = [
             "bat:250", "bat:-5", "bat:99999999999999999999999",
-            "pitch:999", "pitch:-181", "roll:999",
+            "pitch:999", "pitch:-181", "roll:999", "roll:181",
             "yaw:361", "yaw:-181",
             "temp:-41", "temp:151", "templ:-41", "temph:905",
             "h:-1001", "h:10001",
