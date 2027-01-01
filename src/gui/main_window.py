@@ -134,7 +134,10 @@ class DroneControllerGUI:
         need_logger_shutdown = self.telemetry_logger and not self._shutdown_logger_done
         need_connection_disconnect = self.connection and not self._shutdown_connection_done
         need_safety_stop = self.safety and not self._shutdown_safety_done
-        need_video_close = self.video_window is not None and not self._shutdown_video_done
+        # The camera window may already have been closed with its own X button.
+        need_video_close = (self.video_window is not None
+                            and self.video_window.video_window is not None
+                            and not self._shutdown_video_done)
 
         if not (need_logger_shutdown or need_connection_disconnect or need_safety_stop or need_video_close):
             return  # Everything already done
